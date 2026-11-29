@@ -4,6 +4,12 @@ Every published version, newest first. This file is on the publish
 allow-list, so it travels with the package: it is the only thing a
 consumer deciding whether to upgrade can read.
 
+## 0.1.2 — 2026-11-29
+
+### Changed
+
+- Internal: the truncation and the section splitting call `math.min` in place of the private `min_int`. No public signature and no answer changed. The package needs novo 0.22.0 or later; the device probe image is the same size.
+
 ## 0.1.1 — 2026-10-25
 
 A call that passes a variable to a `var` parameter now writes the `var` marker, which the 0.21.1 compiler asks for (E2050).  The package needs Novo 0.21.1 or later.  No signature and no behaviour changed.

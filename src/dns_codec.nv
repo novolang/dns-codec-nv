@@ -868,7 +868,7 @@ fn put_txt(var out: [u8], s: [u8]) -> [u8]
     let pieces = (n + 254) / 255
     for p in 0..pieces
         let lo = p * 255
-        let hi = min_int(lo + 255, n)
+        let hi = math.min(lo + 255, n)
         out = put8(var out, hi - lo)
         out = list.append(out, list.slice(s, lo, hi))
     out
@@ -1180,19 +1180,12 @@ fn truncated_flags(f: DnsFlags) -> DnsFlags
         checking_disabled: f.checking_disabled,
         rcode: f.rcode }
 
-// The smaller of two numbers.
-@tier(rt)
-fn min_int(a: Int, b: Int) -> Int
-    if a < b
-        return a
-    b
-
 // The header of a truncated response that kept its first `kept`
 // records.
 @tier(rt)
 fn truncated_header(message: DnsMessage, kept: Int) -> DnsHeader
-    let an = min_int(kept, list.len(message.answers))
-    let ns = min_int(kept - an, list.len(message.authorities))
+    let an = math.min(kept, list.len(message.answers))
+    let ns = math.min(kept - an, list.len(message.authorities))
     header_with(message.header, truncated_flags(message.header.flags),
                 list.len(message.questions), an, ns, kept - an - ns)
 
