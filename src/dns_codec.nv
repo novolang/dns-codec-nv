@@ -80,12 +80,12 @@ fn put32(var out: [u8], v: Int) -> [u8]
 // both bytes are there.
 @tier(rt)
 fn get16(m: [u8], i: Int) -> Int
-    (m[i] as Int << 8) | m[i + 1] as Int
+    bytes.read_u16_be(m, i)
 
 // The thirty-two-bit big-endian field at `i`.
 @tier(rt)
 fn get32(m: [u8], i: Int) -> Int
-    (get16(m, i) << 16) | get16(m, i + 2)
+    bytes.read_u32_be(m, i)
 
 // A refusal when `n` bytes are more than `m` holds.
 @tier(rt)
@@ -195,11 +195,6 @@ pub @tier(rt)
 fn name_eq(a: DnsName, b: DnsName) -> Bool
     wire_eq_from(a.wire, 0, b.wire, 0)
 
-// Whether `b` is an ASCII decimal digit.
-@tier(rt)
-fn is_digit(b: Int) -> Bool
-    b >= '0' and b <= '9'
-
 // A name from its presentation form, such as `www.example.com`, with or
 // without the trailing dot.
 //
@@ -240,10 +235,10 @@ fn name_from_text(text: Str) -> Result<DnsName, DnsCodecError>
             let d = str.byte_at_or(text, i + 1, -1)
             if d < 0
                 return Err(DnsBadNameText(i))
-            if is_digit(d)
+            if ascii.is_digit(d)
                 let d2 = str.byte_at_or(text, i + 2, -1)
                 let d3 = str.byte_at_or(text, i + 3, -1)
-                if not is_digit(d2) or not is_digit(d3)
+                if not ascii.is_digit(d2) or not ascii.is_digit(d3)
                     return Err(DnsBadNameText(i))
                 let v = (d - '0') * 100 + (d2 - '0') * 10 + (d3 - '0')
                 if v > 255

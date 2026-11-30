@@ -4,6 +4,12 @@ Every published version, newest first. This file is on the publish
 allow-list, so it travels with the package: it is the only thing a
 consumer deciding whether to upgrade can read.
 
+## 0.1.3 — 2026-11-30
+
+### Changed
+
+- The private `get16` and `get32` read through `bytes.read_u16_be` and `bytes.read_u32_be` in place of shifting and or-ing the bytes, and the private `is_digit` is replaced by `ascii.is_digit` at its two sites. No public signature and no answer changed. The package needs novo 0.26.7 or later, whose readers over a `[u8]` link no larger than the shifts on a device; the device probe image is 128 bytes smaller.
+
 ## 0.1.2 — 2026-11-29
 
 ### Changed
