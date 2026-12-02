@@ -4,6 +4,14 @@ Every published version, newest first. This file is on the publish
 allow-list, so it travels with the package: it is the only thing a
 consumer deciding whether to upgrade can read.
 
+## 0.1.4 — 2026-12-02
+
+### Changed
+
+- Internal: the case-insensitive comparison of wire names calls `ascii.lower` in place of the private `fold`. The program of `tests/embedded_probe.nv` for `nrf52-qemu` has the same size before and after (text 37,380 B). No public signature and no answer changed.
+
+This release requires novo 0.26.10 or later.
+
 ## 0.1.3 — 2026-11-30
 
 ### Changed

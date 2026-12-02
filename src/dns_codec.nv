@@ -166,13 +166,6 @@ pub @tier(rt)
 fn name_label_count(name: DnsName) -> Int
     list.len(label_starts(name))
 
-// A byte with ASCII upper case folded to lower case.
-@tier(rt)
-fn fold(b: Int) -> Int
-    if b >= 'A' and b <= 'Z'
-        return b + 32
-    b
-
 // Whether two wire forms are equal from `a_at` and `b_at` to their ends,
 // with ASCII case folded.
 @tier(rt)
@@ -181,7 +174,7 @@ fn wire_eq_from(a: [u8], a_at: Int, b: [u8], b_at: Int) -> Bool
     if n != list.len(b) - b_at
         return false
     for i in 0..n
-        if fold(a[a_at + i] as Int) != fold(b[b_at + i] as Int)
+        if ascii.lower(a[a_at + i] as Int) != ascii.lower(b[b_at + i] as Int)
             return false
     true
 
